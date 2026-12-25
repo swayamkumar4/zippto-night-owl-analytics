@@ -432,7 +432,7 @@ These controls reduce risk but do not constitute a comprehensive security audit.
 ### Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/swayamkumar4/zippto-night-owl-analytics.git
 cd zippto-night-owl-analytics
 ```
 
