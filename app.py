@@ -7,6 +7,11 @@ import plotly.express as px
 from src.forecast_dashboard import render_forecast_dashboard
 from src.chatbot_dashboard import render_chatbot_dashboard
 
+from src.prepare_data import (
+    prepare_data,
+    processed_data_exists
+)
+
 ROOT = Path(__file__).resolve().parent
 PROCESSED = ROOT / "data/processed"
 REPORTS = ROOT / "reports"
@@ -16,6 +21,31 @@ st.set_page_config(
     page_icon="🌙",
     layout="wide"
 )
+
+
+# ==================== PREPARE DATA ====================
+
+if not processed_data_exists():
+
+    try:
+
+        with st.spinner(
+            "Preparing Zippto datasets. "
+            "First startup may take a few minutes..."
+        ):
+
+            prepare_data()
+
+    except Exception as error:
+
+        st.error(
+            "Unable to prepare the required datasets. "
+            "Please check the deployment logs."
+        )
+
+        print(f"Data preparation error: {error}")
+
+        st.stop()
 
 
 # ==================== LOAD DATA ====================

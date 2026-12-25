@@ -26,3 +26,6 @@ data/processed/*
 # Temporary files
 *.tmp
 *.log
+
+# Temporary dataset downloads
+data/zippto_dataset.zip
