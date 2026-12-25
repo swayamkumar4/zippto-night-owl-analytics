@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.express as px
 
 from src.forecast_dashboard import render_forecast_dashboard
+from src.chatbot_dashboard import render_chatbot_dashboard
 
 ROOT = Path(__file__).resolve().parent
 PROCESSED = ROOT / "data/processed"
@@ -248,7 +249,8 @@ st.divider()
     experiment_tab,
     daytime_tab,
     forecast_tab,
-    data_tab
+    data_tab,
+    chatbot_tab
 ) = st.tabs([
     "Overview",
     "Unit Economics",
@@ -256,7 +258,8 @@ st.divider()
     "Experiment",
     "Daytime Behaviour",
     "Demand Forecast",
-    "Data Explorer"
+    "Data Explorer",
+    "Ask Your Data"
 ])
 
 
@@ -283,7 +286,7 @@ with overview_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     left, right = st.columns(2)
@@ -306,7 +309,7 @@ with overview_tab:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     with right:
@@ -326,7 +329,7 @@ with overview_tab:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     c1, c2, c3 = st.columns(3)
@@ -393,12 +396,12 @@ with margin_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.dataframe(
         economics.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -438,7 +441,7 @@ with margin_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.info(
@@ -517,12 +520,12 @@ with city_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.dataframe(
         city_summary.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -558,7 +561,7 @@ with city_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     drill_store = st.selectbox(
@@ -585,7 +588,7 @@ with city_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
 
@@ -603,7 +606,7 @@ with experiment_tab:
 
     st.dataframe(
         experiment.round(4),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -622,7 +625,7 @@ with experiment_tab:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     with right:
@@ -638,14 +641,14 @@ with experiment_tab:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     st.subheader("Statistical Significance")
 
     st.dataframe(
         tests,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -667,7 +670,7 @@ with experiment_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     first_lift = weekly.iloc[0]["lift_pct"]
@@ -750,7 +753,7 @@ with daytime_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     fig = px.bar(
@@ -768,12 +771,12 @@ with daytime_tab:
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.dataframe(
         segments.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -796,7 +799,7 @@ with daytime_tab:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     with right:
@@ -812,14 +815,14 @@ with daytime_tab:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
     st.subheader("Statistical Tests")
 
     st.dataframe(
         daytime_tests,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -872,7 +875,7 @@ with data_tab:
 
     st.dataframe(
         filtered[display_columns].head(1000),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -896,3 +899,8 @@ st.caption(
     "Zippto Night Owl Analytics | Python, DuckDB, "
     "Streamlit and Plotly"
 )
+
+
+# Ask Your Data - GenAI Chatbot
+with chatbot_tab:
+    render_chatbot_dashboard()

@@ -148,7 +148,7 @@ def render_forecast_dashboard(REPORTS):
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     # Model evaluation
@@ -166,12 +166,12 @@ def render_forecast_dashboard(REPORTS):
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.dataframe(
         evaluation.round(4),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -191,7 +191,7 @@ def render_forecast_dashboard(REPORTS):
 
     st.dataframe(
         forecast[display_columns].round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -276,12 +276,12 @@ def render_forecast_dashboard(REPORTS):
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.dataframe(
         scenarios.round(2),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
