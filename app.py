@@ -858,11 +858,8 @@ with data_tab:
     st.subheader("Filtered Order Data")
 
     display_columns = [
-        "order_id",
-        "customer_id",
         "city",
-        "store_id",
-        "created_at_ist",
+        "hour",
         "hour_band",
         "week",
         "experiment_group",
