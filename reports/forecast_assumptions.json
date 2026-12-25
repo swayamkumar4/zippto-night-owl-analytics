@@ -1,0 +1,20 @@
+{
+    "selected_model": "Naive",
+    "aov": 475.9158711484594,
+    "revenue_per_order": 114.3016768067227,
+    "rider_cost_per_order": 58.0,
+    "packaging_cost_per_order": 7.0,
+    "variable_margin_per_order": 49.301676806722696,
+    "night_enabled_stores": 16,
+    "weekly_fixed_cost": 257600.0,
+    "break_even_orders": 5225,
+    "scenario_demand_change_pct": 10,
+    "economics_reference_weeks": [
+        13,
+        14,
+        15,
+        16
+    ],
+    "backtest_horizon_weeks": 1,
+    "forecast_horizon_weeks": 4
+}

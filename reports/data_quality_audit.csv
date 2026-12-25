@@ -1,0 +1,13 @@
+issue,rows_affected,fix
+Raw rows,340249,Original dataset
+UTC timestamps,102224,Convert UTC to IST
+Exact duplicates,1133,Removed identical rows
+City spellings,102281,Standardized city names
+Additional duplicate order IDs,2569,Retained one row per order ID
+Total duplicates removed,3702,Exact and cross-system duplicates
+Test orders,900,Excluded test transactions
+Missing promo codes,277075,Replaced with NO_PROMO
+Refund rows,10005,Linked to original orders
+Cancelled orders,8661,Excluded from delivered-order analysis
+Unmatched refund rows,0,Excluded from delivered-order metrics
+Cleaned delivered orders,316981,Final analytical dataset
