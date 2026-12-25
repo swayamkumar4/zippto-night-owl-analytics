@@ -20,30 +20,31 @@ MODEL = "gemini-2.5-flash"
 
 ALLOWED_COLUMNS = [
     "city",
-    "customer_id",
-    "store_id",
-    "hour",
     "hour_band",
     "week",
     "since_launch",
     "experiment_group",
+    "order_count",
     "gmv",
     "net_gmv",
     "refund_amount",
     "discount",
     "delivery_fee",
     "net_revenue",
-    "rider_cost_per_order",
+    "rider_cost",
     "packaging_cost",
     "allocated_store_cost",
     "contribution_margin",
-    "on_time"
+    "on_time_count"
 ]
 
 PROTECTED_COLUMNS = {
     "customer_id",
-    "store_id"
+    "store_id",
+    "order_id",
+    "rider_id"
 }
+
 
 ALLOWED_NODES = {
     "Select", "From", "Table", "Identifier",
@@ -65,7 +66,38 @@ def load_orders():
 
     df = pd.read_parquet(DATA_PATH)
 
-    return df[ALLOWED_COLUMNS].copy()
+    summary = (
+        df.groupby(
+            [
+                "city",
+                "hour_band",
+                "week",
+                "since_launch",
+                "experiment_group"
+            ],
+            as_index=False
+        )
+        .agg(
+            order_count=("gmv", "size"),
+            gmv=("gmv", "sum"),
+            net_gmv=("net_gmv", "sum"),
+            refund_amount=("refund_amount", "sum"),
+            discount=("discount", "sum"),
+            delivery_fee=("delivery_fee", "sum"),
+            net_revenue=("net_revenue", "sum"),
+            rider_cost=("rider_cost_per_order", "sum"),
+            packaging_cost=("packaging_cost", "sum"),
+            allocated_store_cost=("allocated_store_cost", "sum"),
+            contribution_margin=("contribution_margin", "sum"),
+            on_time_count=("on_time", "sum")
+        )
+    )
+
+    summary = summary[
+        summary["order_count"] >= 10
+    ].copy()
+
+    return summary[ALLOWED_COLUMNS]
 
 
 def generate_sql(question, api_key):
@@ -85,26 +117,33 @@ Available columns:
 
 Business definitions:
 
-- Each row represents one cleaned delivered order.
-- The dataset contains 16 weeks of delivered orders.
+- Each row represents an aggregated business group.
+- Groups are based on city, hour band, week and experiment group.
+- Groups with fewer than 10 orders are excluded.
+- Individual transaction and customer records are unavailable.
+- Total orders = SUM(order_count).
+- Never use COUNT(*) to calculate total orders.
 - Night orders: hour_band = 'Night'.
 - Day orders: hour_band = 'Day'.
 - Launch period: since_launch = TRUE.
 - Weeks 1 to 8 are pre-launch.
 - Weeks 9 to 16 are post-launch.
-- GMV means gross order value.
-- Net GMV means GMV after refunds.
-- AOV means AVG(gmv).
-- Net revenue is already calculated.
-- Contribution margin is already calculated.
-- Contribution margin includes rider costs,
-  packaging costs and allocated night-store costs.
-- Night-store costs are fixed operating costs.
-- Margin per order means AVG(contribution_margin).
-- Variable margin excludes allocated store costs.
-- On-time rate means percentage of on_time = TRUE.
+- Gross GMV = SUM(gmv).
+- Net GMV = SUM(net_gmv).
+- AOV = SUM(gmv) / NULLIF(SUM(order_count), 0).
+- Total contribution margin = SUM(contribution_margin).
+- Margin per order = SUM(contribution_margin)
+  / NULLIF(SUM(order_count), 0).
+- On-time percentage = 100.0 * SUM(on_time_count)
+  / NULLIF(SUM(order_count), 0).
+- Refund percentage = 100.0 * SUM(refund_amount)
+  / NULLIF(SUM(gmv), 0).
+- Variable margin = SUM(contribution_margin)
+  + SUM(allocated_store_cost).
+- Contribution margin includes allocated night-store costs.
 - Experiment groups are control and free_delivery.
-- Assigned users with zero orders are not available.
+- Unique customer counts, repeat purchases and assigned-user
+  conversion cannot be calculated from this table.
 - Monetary values are in INR.
 
 Rules:
@@ -115,10 +154,10 @@ Rules:
 - Use only the listed columns.
 - Do not use external files or database functions.
 - Do not return individual customer or store identifiers.
-- Customer and store identifiers may only be used
-  directly inside COUNT or COUNT(DISTINCT ...).
+- Individual identifiers are unavailable.
 - Do not use SELECT *.
-- Prefer aggregated business results.
+- Use weighted calculations based on order_count.
+- Do not average group totals to calculate per-order metrics.
 - Default to post-launch for Night Owl analysis.
 - Respect explicitly requested time periods.
 - Always include numerical evidence.

@@ -15,7 +15,7 @@ def render_chatbot_dashboard():
 
     st.info(
         "Ask questions about orders, revenue, profitability, "
-        "customer behaviour and delivery performance."
+        "delivery performance and aggregated business metrics."
     )
 
     try:
@@ -165,9 +165,10 @@ def render_chatbot_dashboard():
     )
 
     st.caption(
-        "The chatbot analyses the complete cleaned "
-        "delivered-orders dataset independently of "
-        "dashboard sidebar filters. Questions involving "
-        "assigned users with zero orders are not "
-        "currently supported."
+        "The chatbot analyses aggregated business data "
+        "independently of dashboard sidebar filters. "
+        "Individual transactions, unique customer counts, "
+        "repeat purchases and assigned-user conversion "
+        "are not available through the chatbot. "
+        "Customer metrics remain available in the analytical reports."
     )

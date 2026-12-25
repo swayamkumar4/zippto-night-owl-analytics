@@ -325,13 +325,13 @@ Four-week demand projections, model evaluation and interactive profitability sim
 
 ### Data Explorer
 
-Interactive exploration of cleaned analytical records.
+Interactive exploration and CSV export of aggregated business metrics.
 
 ![Data Explorer](screenshots/data_explorer.png)
 
 ### Ask Your Data
 
-Natural-language business questions powered by Gemini and DuckDB.
+Natural-language business questions over aggregated data, powered by Gemini and DuckDB.
 
 ![Ask Your Data](screenshots/ask_your_data.png)
 
@@ -377,7 +377,7 @@ Forecasts are conditional on recent operating economics and unchanged baseline a
 
 ## 15. Generative AI – Ask Your Data
 
-The chatbot converts natural-language business questions into validated DuckDB SQL queries.
+The chatbot converts natural-language business questions into validated DuckDB SQL queries over aggregated business data.
 
 ```text
 User Question
@@ -533,8 +533,9 @@ Detailed examples are available in the AI Judgment Documentation.
 - Forecast evaluation uses a limited post-launch history.
 - Forecasts assume stable recent operating economics.
 - Observational customer behaviour does not establish causality.
-- The chatbot does not contain assigned customers with zero delivered orders.
-- Some identifier-based chatbot queries are intentionally restricted.
+- The chatbot uses aggregated business data rather than individual transactions.
+- Unique customer counts, repeat purchases and assigned-user conversion are unavailable through the chatbot.
+- Aggregated groups containing fewer than 10 orders are excluded.
 - Contribution margin does not represent company-wide net profit.
 - AI-generated explanations require verification.
 
