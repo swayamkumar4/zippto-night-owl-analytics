@@ -885,35 +885,61 @@ with forecast_tab:
 
 with data_tab:
 
-    st.subheader("Filtered Order Data")
+    st.subheader("Aggregated Data Explorer")
 
-    display_columns = [
-        "city",
-        "hour",
-        "hour_band",
-        "week",
-        "experiment_group",
-        "gmv",
-        "net_gmv",
-        "refund_amount",
-        "contribution_margin",
-        "on_time"
-    ]
+    st.caption(
+        "Explore and download aggregated business metrics "
+        "without exposing individual transaction records."
+    )
+
+    summary = (
+        filtered.groupby(
+            ["city", "hour_band", "week", "experiment_group"],
+            as_index=False
+        )
+        .agg(
+            orders=("gmv", "size"),
+            gross_gmv=("gmv", "sum"),
+            net_gmv=("net_gmv", "sum"),
+            refunded_gmv=("refund_amount", "sum"),
+            contribution_margin=("contribution_margin", "sum"),
+            aov=("gmv", "mean"),
+            on_time_rate=("on_time", "mean")
+        )
+    )
+
+    summary["margin_per_order"] = (
+        summary["contribution_margin"] / summary["orders"]
+    )
+
+    summary["on_time_rate"] *= 100
+
+    summary = summary[
+        summary["orders"] >= 10
+    ].copy()
+
+    summary = summary.round(2)
+
+    summary = summary.sort_values(
+        ["week", "city", "hour_band", "experiment_group"]
+    )
 
     st.dataframe(
-        filtered[display_columns].head(1000),
+        summary,
         width="stretch",
         hide_index=True
     )
 
     st.caption(
-        f"Showing up to 1,000 of {len(filtered):,} orders."
+        f"Showing {len(summary):,} aggregated groups. "
+        "Groups containing fewer than 10 orders are excluded. "
+        "On-time rate is expressed as a percentage."
     )
 
     st.download_button(
-        label="Download Filtered Data",
-        data=filtered[display_columns].to_csv(index=False),
-        file_name="zippto_filtered_orders.csv",
+        label="Download Aggregated Analytics",
+        data=summary.to_csv(index=False),
+        file_name="zippto_aggregated_analytics.csv",
         mime="text/csv"
     )
 
