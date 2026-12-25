@@ -9,6 +9,13 @@ An end-to-end data analytics and Generative AI project evaluating the profitabil
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
 ![Gemini](https://img.shields.io/badge/Gemini-Generative_AI-purple)
 
+## Live Demo and Reports
+
+- [Live Streamlit Dashboard](https://zippto-night-owl-analytics-vqurevnwanz7xmmwrxypgn.streamlit.app/)
+- [Final Analytical Report](reports/zippto_night_owl_final_report.pdf)
+- [CFO Decision Memo](reports/cfo_decision_memo.pdf)
+- [12 Business Questions and SQL Queries](reports/business_answers.md)
+
 ## 1. Project Overview
 
 Zippto launched Night Owl, a midnight grocery delivery service operating between 12:00 AM and 4:00 AM IST, on 28 September 2026.
